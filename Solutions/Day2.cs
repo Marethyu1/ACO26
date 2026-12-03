@@ -44,7 +44,7 @@ public static class InstructionParser
 public record RobotProgram(IEnumerable<Instruction> Instructions);
 
 
-public class Day2(RobotProgram robotProgram): ISolution<Day2>
+public class Day2(RobotProgram robotProgram): ISolution
 {
 
     public long SolvePart1()
@@ -91,7 +91,7 @@ public class Day2(RobotProgram robotProgram): ISolution<Day2>
             .Aggregate(0, (count, instruction) => count + tape.Next(instruction));
     }
 
-    public static Day2 Load(string filePath)
+    public static ISolution Load(string filePath)
     {
         var instructions = File.ReadAllText(filePath)
             .Select(InstructionParser.Parse);

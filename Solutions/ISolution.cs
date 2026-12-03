@@ -1,10 +1,10 @@
 namespace Solutions;
 
-public interface ISolution<out T>
+public interface ISolution
 {
     long SolvePart1();
     
     long SolvePart2();
     
-    static abstract T Load(string filePath);
+    static abstract ISolution Load(string filePath);
 }

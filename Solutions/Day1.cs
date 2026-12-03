@@ -1,6 +1,6 @@
 namespace Solutions;
 
-public class Day1(int[] lines) : ISolution<Day1>
+public class Day1(int[] lines) : ISolution
 {
     
     public long SolvePart1()
@@ -22,7 +22,7 @@ public class Day1(int[] lines) : ISolution<Day1>
             .Aggregate(1, (acc, x) => acc * x.Key);
     }
 
-    public static Day1 Load(string filePath)
+    public static ISolution Load(string filePath)
     {
         var lines = File.ReadAllLines(filePath).Select(int.Parse).ToArray();
         return new Day1(lines);
