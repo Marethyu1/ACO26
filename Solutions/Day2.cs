@@ -1,10 +1,5 @@
 namespace Solutions;
 
-public enum Instruction
-{
-    R, O, Y, G, B, V
-}
-
 public class Tape(IEnumerable<Instruction> instructions)
 {
     private readonly List<Instruction> _instructions = [.. instructions];
@@ -20,24 +15,6 @@ public class Tape(IEnumerable<Instruction> instructions)
             count++;
         }
         return count;
-    }
-}
-
-public static class InstructionParser
-{
-    public static Instruction Parse(char c)
-    {
-        var instruction = c switch
-        {
-            'r' => Instruction.R,
-            'o' => Instruction.O,
-            'y' => Instruction.Y,
-            'g' => Instruction.G,
-            'b' => Instruction.B,
-            'v' => Instruction.V,
-            _ => default
-        };
-        return instruction;
     }
 }
 
