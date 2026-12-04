@@ -1,4 +1,4 @@
-namespace Solutions;
+namespace Helpers;
 
 public static class InstructionParser
 {
@@ -15,5 +15,10 @@ public static class InstructionParser
             _ => Instruction.Unknown
         };
         return instruction;
+    }
+    
+    public static Instruction[] ToInstruction(this string s)
+    {
+        return [.. s.Select(Parse)];
     }
 }

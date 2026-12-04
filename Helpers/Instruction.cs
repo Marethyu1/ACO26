@@ -1,4 +1,4 @@
-namespace Solutions;
+namespace Helpers;
 
 public enum Instruction
 {

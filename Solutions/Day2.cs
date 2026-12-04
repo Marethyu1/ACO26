@@ -1,3 +1,5 @@
+using Helpers;
+
 namespace Solutions;
 
 public class Tape(IEnumerable<Instruction> instructions)

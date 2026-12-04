@@ -1,3 +1,4 @@
+using Helpers;
 using Solutions;
 
 namespace Tests;
@@ -14,7 +15,9 @@ public class ScannerTests
         var instructions = barcode.Select(InstructionParser.Parse)
             .ToArray();
         var repeating = Scanner.HasRepeatingSubstring(instructions, out var size);
+        
         Assert.True(repeating);
         Assert.Equal(expectedSize, size);
+        
     }
 }
