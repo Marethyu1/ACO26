@@ -12,7 +12,7 @@ public static class InstructionParser
             'g' => Instruction.G,
             'b' => Instruction.B,
             'v' => Instruction.V,
-            _ => default
+            _ => Instruction.Unknown
         };
         return instruction;
     }
