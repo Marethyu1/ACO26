@@ -61,45 +61,13 @@ public class Day4: ISolution
     public long SolvePart1()
     {
         Print();
-        var instructions = Enum.GetValuesAsUnderlyingType<Instruction>();
-        var validInstructions = instructions.Cast<Instruction>().ToArray()
-            .Where(x => x != Instruction.Unknown)
-            .ToArray();
-
-        long count = 0;
-        
-        foreach (var barcode in _barcodes)
+        return _barcodes.Aggregate(0, (accumulator, barcode) =>
         {
-            var slots = barcode.Count(x => x == Instruction.Unknown);
-            var minSize = barcode.Length;
-            
-            foreach (var instruction in validInstructions.GetCombinations(slots))
-            {
-                var instructionArray = instruction.ToArray();
-                var i = 0;
-                var barcodeCopy = (Instruction[])barcode.Clone();
-                for (var j = 0; j < barcode.Length; j++)
-                {
-                    if (barcodeCopy[j] == Instruction.Unknown)
-                    {
-                        barcodeCopy[j] = instructionArray[i];
-                        i++;
-                    }
-                }
-                
-                
-                if (Scanner.HasRepeatingSubstring(barcodeCopy, out var size))
-                {
-                    minSize = Math.Min(minSize, size);
-                }
-            }
-            
-            count += minSize;
-            
-            Console.WriteLine(minSize + " " + string.Join("", barcode.Select(x => x == Instruction.Unknown ? "?" : x.ToString())));
-        }
-        
-        return count;
+            // Console.WriteLine(barcode.AsString());
+            var len = barcode.FindPrintableLength();
+            // Console.WriteLine("\t" + len);
+            return accumulator + len;
+        });
     }
 
     private void Print()
@@ -112,7 +80,7 @@ public class Day4: ISolution
 
     public long SolvePart2()
     {
-        return 2;
+        return -1;
     }
 
     public static ISolution Load(string filePath)
