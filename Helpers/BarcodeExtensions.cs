@@ -44,39 +44,36 @@ public static class BarcodeExtensions
     
     public static int FindPrintableLength(this Instruction[] barcode)
     {
-        
-        var stack = new Queue<Instruction[]>();
-        stack.Enqueue([..barcode]);
-        var visited = new HashSet<string>();
-        var printableLength = barcode.Length;
 
-        while (stack.Count > 0)
+        for (var chunkSize = 1; chunkSize < barcode.Length; chunkSize++)
         {
-            var currentBarcode = stack.Dequeue();
-            if (currentBarcode.BarcodeLength() > 0)
+            var transposedInstructions = new List<Instruction[]>();
+            for (var i=0; i < barcode.Length;  i+= chunkSize)
             {
-                printableLength = Math.Min(printableLength, currentBarcode.BarcodeLength());
-                if (printableLength == 1)
+                transposedInstructions.Add([.. barcode.Skip(i).Take(chunkSize)]);
+            }
+
+            var isValid = true;
+            
+            for (var i = 0; i < transposedInstructions[0].Length; i++)
+            {
+                var column = transposedInstructions
+                    .Where(x => x.Length > i)
+                    .Select(instruction => instruction[i])
+                    .ToList();
+                if (column.Where(x => x != Instruction.Unknown).Distinct().Count() > 1)
                 {
-                    return printableLength;
+                    isValid = false;
                 }
             }
-            var barcodeAsString = currentBarcode.AsString();
-            
-            if (!visited.Add(barcodeAsString)) continue;
-            
-            if (!currentBarcode.HasUnknownInstruction()) continue;
-            
-            var indexOfNextUnknownInstruction = Array.FindIndex(currentBarcode, x => x == Instruction.Unknown);
-            foreach (var instruction in _possibleInstructions)
+
+            if (isValid)
             {
-                var newBarcode = (Instruction[])currentBarcode.Clone();
-                newBarcode[indexOfNextUnknownInstruction] = instruction;
-                stack.Enqueue(newBarcode);
+                return chunkSize;
             }
         }
 
-        return printableLength;
+        return -1;
     }
     
     

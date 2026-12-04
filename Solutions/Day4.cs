@@ -80,7 +80,7 @@ public class Day4: ISolution
 
     public long SolvePart2()
     {
-        return -1;
+        return _barcodes.SelectMany(x => x).ToArray().FindPrintableLength();
     }
 
     public static ISolution Load(string filePath)
