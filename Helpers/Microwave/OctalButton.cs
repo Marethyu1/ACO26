@@ -7,7 +7,7 @@ public class OctalButton: IButton
         return "[oct]";
     }
 
-    public long Apply(long input)
+    public long Press(long input)
     {
         return Convert.ToInt64(Convert.ToString(input, 8));
     }

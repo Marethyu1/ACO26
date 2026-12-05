@@ -7,7 +7,7 @@ public class BasicButton(int buttonNumber) : IButton
         return $"[{buttonNumber}]";
     }
     
-    public long Apply(long input)
+    public long Press(long input)
     {
         return long.Parse($"{input}{buttonNumber}");
     }

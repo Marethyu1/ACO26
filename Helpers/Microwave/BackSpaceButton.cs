@@ -7,13 +7,14 @@ public class BackSpaceButton: IButton
         return "[bksp]";
     }
 
-    public long Apply(long input)
+    public long Press(long input)
     {
         var inputAsString = input.ToString();
         if (inputAsString.Length == 1)
         {
             return 0;
         }
-        return long.Parse(inputAsString.TrimEnd(inputAsString.Last()));
+        var trimmed = inputAsString[..^1];
+        return long.Parse(trimmed);
     }
 }

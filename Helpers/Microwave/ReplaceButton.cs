@@ -7,7 +7,7 @@ public class ReplaceButton(int from, int to): IButton
         return $"[{from}->{to}]";
     }
     
-    public long Apply(long input)
+    public long Press(long input)
     {
         return long.Parse(input.ToString().Replace(from.ToString(), to.ToString()));
     }

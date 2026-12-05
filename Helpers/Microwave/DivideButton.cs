@@ -6,7 +6,7 @@ public class DivideButton(int buttonNumber): IButton
     {
         return $"[/{buttonNumber}]";
     }
-    public long Apply(long input)
+    public long Press(long input)
     {
         return input / buttonNumber;
     }
