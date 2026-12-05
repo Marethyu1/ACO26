@@ -13,7 +13,7 @@ public static class BarcodeExtensions
     public static int FindPrintableLength(this Instruction[] barcode)
     {
 
-        for (var chunkSize = 1; chunkSize < barcode.Length; chunkSize++)
+        for (var chunkSize = 1; chunkSize <= barcode.Length; chunkSize++)
         {
             var transposedInstructions = new List<Instruction[]>();
             for (var i=0; i < barcode.Length;  i+= chunkSize)
