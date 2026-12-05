@@ -53,4 +53,22 @@ public class MicrowaveTests
         var result = button.Apply(123);
         Assert.Equal(923, result);
     }
+
+    [Theory]
+    [InlineData("[9]", typeof(BasicButton))]
+    [InlineData("[*9]", typeof(MultButton))]
+    [InlineData("[/2]", typeof(DivideButton))]
+    [InlineData("[1->9]", typeof(ReplaceButton))]
+    [InlineData("[oct]", typeof(OctalButton))]
+    [InlineData("[bksp]", typeof(BackSpaceButton))]
+    public void FactoryCreatesCorrectButton(string input, Type expected)
+    {
+        Assert.IsType(expected, ButtonFactory.Create(input));
+    }
+
+    [Fact]
+    public void FactoryRejectsUnknownButton()
+    {
+        Assert.Throws<FormatException>(() => ButtonFactory.Create("[nope]"));
+    }
 }

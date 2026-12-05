@@ -1,9 +1,15 @@
+using Helpers.Microwave;
+
 namespace Solutions;
 
-public class Day5: ISolution
+public class Day5(IEnumerable<IButton> buttons) : ISolution
 {
     public long SolvePart1()
     {
+        foreach (var button in buttons)
+        {
+            Console.WriteLine(button);
+        }
         return -1;
     }
 
@@ -14,6 +20,9 @@ public class Day5: ISolution
 
     public static ISolution Load(string filePath)
     {
-        return new Day5();
+        var buttons = File.ReadAllText(filePath)
+            .Split(" ")
+            .Select(ButtonFactory.Create);
+        return new Day5(buttons);
     }
 }

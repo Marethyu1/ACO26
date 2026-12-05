@@ -2,6 +2,11 @@ namespace Helpers.Microwave;
 
 public class BackSpaceButton: IButton
 {
+    public override string ToString()
+    {
+        return "[bksp]";
+    }
+
     public long Apply(long input)
     {
         var inputAsString = input.ToString();

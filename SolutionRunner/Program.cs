@@ -2,9 +2,9 @@
 
 using Solutions;
 
-var filePath = "../../../../inputs/day4.txt";
+var filePath = "../../../../inputs/day5.txt";
 
-var day = Day4.Load(filePath);
+var day = Day5.Load(filePath);
 var part1Solution = day.SolvePart1();
 
 Console.WriteLine(part1Solution);

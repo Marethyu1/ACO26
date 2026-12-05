@@ -1,35 +1,31 @@
+using Helpers.Microwave.Parsers;
+
 namespace Helpers.Microwave;
 
 public static class ButtonFactory
 {
-    private static readonly (Func<string, bool> Match, Func<string, IButton> Create)[] Rules =
+    private static readonly IButtonParser[] Parsers =
     [
-        (s => s == "[oct]", _ => new OctalButton()),
-        (s => s == "[bksp]", _ => new BackSpaceButton()),
-        (s => s.Contains("->"), s =>
-        {
-            var parts = s.Replace("[", "").Replace("]", "").Split("->");
-            return new ReplaceButton(int.Parse(parts[0]), int.Parse(parts[1]));
-        }),
-        (s => s.Contains("/"), s =>
-        {
-            var parts = s.Replace("[", "").Replace("]", "").Split("/");
-            return new DivideButton(int.Parse(parts[1]));
-        }),
-        (s => s.Contains("*"), s =>
-        {
-            var parts = s.Replace("[", "").Replace("]", "").Split("*");
-            return new MultButton(int.Parse(parts[1]));
-        }),
+        new KeywordButtonParser("oct", () => new OctalButton()),
+        new KeywordButtonParser("bksp", () => new BackSpaceButton()),
+        new ReplaceButtonParser(),
+        new OperatorButtonParser('/', n => new DivideButton(n)),
+        new OperatorButtonParser('*', n => new MultButton(n)),
+        new BasicButtonParser(),
     ];
 
     public static IButton Create(string input)
     {
-        foreach (var (match, create) in Rules)
+        var token = input.Trim().TrimStart('[').TrimEnd(']');
+
+        foreach (var parser in Parsers)
         {
-            if (match(input)) return create(input);
+            if (parser.TryParse(token, out var button))
+            {
+                return button!;
+            }
         }
 
-        return new BasicButton(int.Parse(input.Replace("[", "").Replace("]", "")));
+        throw new FormatException($"Unrecognised button: '{input}'");
     }
 }
